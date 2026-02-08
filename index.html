@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nadjia ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff4d6d,#ff9a9e);
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+.container{
+    position:relative;
+}
+
+h1{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+h2{
+    font-size:22px;
+    margin-bottom:40px;
+    opacity:.9;
+}
+
+button{
+    padding:12px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    position:absolute;
+    transition:.2s;
+}
+
+#yes{
+    background:#22c55e;
+    left:30%;
+}
+
+#no{
+    background:#ef4444;
+    left:60%;
+}
+
+#msg{
+    margin-top:140px;
+    font-size:22px;
+    display:none;
+}
+
+/* زر الموسيقى */
+#musicBtn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    border-radius:50px;
+    background:#111;
+    color:white;
+}
+
+/* قلوب */
+.heart{
+    position:fixed;
+    font-size:22px;
+    animation:float 4s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-800px);opacity:0;}
+}
+
+/* confetti */
+.confetti{
+    position:fixed;
+    width:8px;
+    height:8px;
+    animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10px);}
+    100%{transform:translateY(800px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Dear Nadjia ❤️</h1>
+    <h2>Will you be my valentine?</h2>
+
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+
+    <div id="msg">Nadjia, you just made me the happiest person ever ❤️✨</div>
+</div>
+
+<!-- موسيقى -->
+<audio id="bgMusic" loop>
+    <source src="lana.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn">🔊</button>
+
+<script>
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const msg=document.getElementById("msg");
+const music=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
+
+/* زر No يهرب */
+function moveNo(){
+    const x=Math.random()*(window.innerWidth-100);
+    const y=Math.random()*(window.innerHeight-60);
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+}
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+/* عند الضغط Yes */
+yesBtn.addEventListener("click",()=>{
+    msg.style.display="block";
+    startHearts();
+    startConfetti();
+    music.play();
+});
+
+/* تشغيل/إيقاف الموسيقى */
+musicBtn.onclick=()=>{
+    if(music.paused){
+        music.play();
+        musicBtn.innerText="🔊";
+    }else{
+        music.pause();
+        musicBtn.innerText="🔇";
+    }
+};
+
+/* قلوب */
+function startHearts(){
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.innerText="❤️";
+        heart.className="heart";
+        heart.style.left=Math.random()*100+"vw";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+    },200);
+}
+
+/* confetti */
+function startConfetti(){
+    setInterval(()=>{
+        const c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    },50);
+}
+</script>
+
+</body>
+</html>
